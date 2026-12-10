@@ -1,0 +1,59 @@
+:root {
+  --ink: #17243b;
+  --muted: #4a5e79;
+  --line: #d3deec;
+  --surface: #f3f6fb;
+}
+
+body {
+  min-width: 280px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.page-width {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-block: 18px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header a {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+main.page-width {
+  padding-block: clamp(30px, 6vw, 64px);
+}
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.95rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: #a5162b;
+}

@@ -1,0 +1,42 @@
+<section aria-labelledby="users-title">
+  <div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 id="users-title">Пользователи</h1>
+      @if (!loading() && !failed()) {
+        <p class="muted mt-2 mb-0">Всего в справочнике: {{ users().length }}</p>
+      }
+    </div>
+    <a mat-flat-button routerLink="/user/new">Добавить пользователя</a>
+  </div>
+
+  @if (loading()) {
+    <p class="list-state" role="status">Загружаем список…</p>
+  } @else if (failed()) {
+    <div class="list-state">
+      <p class="error" role="alert">Не удалось загрузить список пользователей.</p>
+      <button mat-stroked-button type="button" (click)="load()">Повторить</button>
+    </div>
+  } @else if (users().length === 0) {
+    <div class="list-state">
+      <h2>Список пока пуст</h2>
+      <p class="muted mb-0">Добавьте первого пользователя, чтобы он появился в справочнике.</p>
+    </div>
+  } @else {
+    <ul class="users">
+      @for (user of users(); track user.id) {
+        <li>
+          <mat-card appearance="outlined" class="user-card">
+            <mat-card-content>
+              <h2>{{ user.firstname }} {{ user.lastname }}</h2>
+              <p class="muted username">{{ '@' + user.username }}</p>
+              <p class="email">{{ user.email }}</p>
+              @if (user.bio) {
+                <p class="bio">{{ user.bio }}</p>
+              }
+            </mat-card-content>
+          </mat-card>
+        </li>
+      }
+    </ul>
+  }
+</section>

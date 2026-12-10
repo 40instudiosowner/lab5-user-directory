@@ -1,0 +1,41 @@
+.users {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user-card {
+  height: 100%;
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+.user-card mat-card-content {
+  padding: 22px;
+}
+
+.username {
+  margin: 5px 0 16px;
+}
+
+.email, .bio {
+  margin: 8px 0 0;
+}
+
+.bio {
+  white-space: pre-line;
+}
+
+.list-state {
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+
+.list-state h2 {
+  margin-bottom: 8px;
+}

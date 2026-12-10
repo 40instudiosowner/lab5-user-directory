@@ -1,0 +1,57 @@
+<section class="form-page" aria-labelledby="new-user-title">
+  <div class="page-heading">
+    <h1 id="new-user-title">Новый пользователь</h1>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="fields">
+      <mat-form-field appearance="outline">
+        <mat-label>Имя</mat-label>
+        <input matInput formControlName="firstname" maxlength="60" autocomplete="given-name" required>
+        <mat-error>Введите имя.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Фамилия</mat-label>
+        <input matInput formControlName="lastname" maxlength="60" autocomplete="family-name" required>
+        <mat-error>Введите фамилию.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Логин</mat-label>
+        <input matInput formControlName="username" maxlength="32" autocomplete="username" required>
+        <mat-hint>3–32 латинские буквы, цифры или . _ -</mat-hint>
+        <mat-error>Проверьте формат логина.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Электронная почта</mat-label>
+        <input matInput type="email" formControlName="email" maxlength="254" autocomplete="email" required>
+        <mat-error>Введите корректный адрес.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="wide">
+        <mat-label>Пароль</mat-label>
+        <input matInput type="password" formControlName="password" maxlength="72" autocomplete="new-password" required>
+        <mat-hint>От 8 символов</mat-hint>
+        <mat-error>Введите пароль длиной от 8 символов.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="wide">
+        <mat-label>О себе (необязательно)</mat-label>
+        <textarea matInput formControlName="bio" maxlength="300" rows="3"></textarea>
+      </mat-form-field>
+    </div>
+
+    @if (error()) {
+      <p role="alert" class="error">{{ error() }}</p>
+    }
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <button mat-flat-button type="submit" [disabled]="saving()">
+        {{ saving() ? 'Сохранение…' : 'Сохранить' }}
+      </button>
+      <a mat-button routerLink="/users">Назад к списку</a>
+    </div>
+  </form>
+</section>
